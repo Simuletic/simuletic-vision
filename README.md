@@ -2,7 +2,23 @@
 
 Simuletic Vision is a Python toolkit for training, evaluating, and running computer vision models with synthetic and real-world datasets. The first practical workflow is YOLO-format object detection with RF-DETR.
 
-The project intentionally keeps the first implementation simple: validate a local YOLO dataset, train RF-DETR, evaluate a trained checkpoint where the installed RF-DETR API supports it, and run image inference from a trained checkpoint.
+Start with the [YOLO dataset catalogue](https://simuletic.com/datasets/yolo?utm_source=github&utm_medium=referral&utm_campaign=vision_toolkit&utm_content=overview) or try a standalone split check before training.
+
+## Can training and test frames come from the same clip?
+
+The [retail CCTV sample](https://www.kaggle.com/datasets/simuletic/cctv-shoplifting-detection-dataset-yolo-and-vlm) has 456 frames from eight clips in four matched pairs. An 80/20 frame split with seed 42 puts all eight clips in both partitions. Holding out both clips of one pair leaves zero shared clips and zero shared pairs.
+
+[Open the worked notebook](examples/retail-split-audit.ipynb) · [Inspect the script](examples/retail_split.py) · [Check your own group IDs in the browser](https://simuletic.com/tools/video-dataset-split-checker?utm_source=github&utm_medium=referral&utm_campaign=vision_toolkit&utm_content=split_check)
+
+With Python 3.9 or later and the sample extracted locally, run the following command from this repository. Choose a new output filename to keep earlier runs.
+
+```bash
+python examples/retail_split.py /path/to/CCTV_Shoplifting_Dataset --out retail_pairs.csv
+```
+
+The script reads filenames and writes one CSV row per raw frame. It needs no model, network connection or package installation. Use one pair for testing and the other three for training. Test sizes are 98, 98, 130 and 130 frames. A clip condition describes a sequence. It cannot identify the exact frame when concealment starts. The split check measures file overlap only.
+
+The sample stays on Kaggle under its own [CC BY-NC-SA 4.0 terms](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [the retail video specification and quote options](https://simuletic.com/datasets/cctv-shoplifting-detection-dataset?utm_source=github&utm_medium=referral&utm_campaign=vision_toolkit&utm_content=retail_video) for a separate licence.
 
 ## Install
 
