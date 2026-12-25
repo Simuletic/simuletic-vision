@@ -18,7 +18,7 @@ python examples/retail_split.py /path/to/CCTV_Shoplifting_Dataset --out retail_p
 
 The script reads filenames and writes one CSV row per raw frame. It needs no model, network connection or package installation. Use one pair for testing and the other three for training. Test sizes are 98, 98, 130 and 130 frames. A clip condition describes a sequence. It cannot identify the exact frame when concealment starts. The split check measures file overlap only.
 
-The sample stays on Kaggle under its own [CC BY-NC-SA 4.0 terms](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [the retail video specification and quote options](https://simuletic.com/datasets/cctv-shoplifting-detection-dataset?utm_source=github&utm_medium=referral&utm_campaign=vision_toolkit&utm_content=retail_video) for a separate licence.
+The [GitHub ZIP](https://github.com/Simuletic/synthetic-computer-vision-datasets/releases/download/v2026.12/retail-shoplifting.zip) contains the same files as the Kaggle sample. The data uses [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for non-commercial use. See [the retail video specification and quote options](https://simuletic.com/datasets/cctv-shoplifting-detection-dataset?utm_source=github&utm_medium=referral&utm_campaign=vision_toolkit&utm_content=retail_video) for a separate licence.
 
 ## Install
 
